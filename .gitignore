@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Test outputs & artifacts
+target/
+allure-results/
+allure-report/
+logs/
+*.log
+*.tmp
+
+# Local secrets (do not commit)
+config/config.local.properties
+.env
+
+# Tooling & APK
+node_modules/
+tools/
+apk/*
+*.apk
+*.aab
+*.apks
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
