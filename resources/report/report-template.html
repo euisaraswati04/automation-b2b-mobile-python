@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {{reporthead}}
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{REPORT_TITLE}}</title>
+    <style>
+    html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { padding: 10px; font-family: Arial, sans-serif; color: #000; }
+    .header-logo { float: right; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+
+    /* Header tabel: background biru, teks putih */
+    table thead th {
+      color: #fff !important;
+      background: #0070c0 !important; /* biru Astra/standar */
+    }
+
+    /* Pastikan border dan padding tabel rapi */
+    table { border-collapse: collapse; width: 100%; color: #000; font-family: Arial, sans-serif; margin: 10px 0; }
+    table thead th, table tbody td {
+      border: 1px solid #ddd !important;
+      padding: 6px 8px;
+    }
+
+    .aligned-table {
+      font-family: Arial, sans-serif;
+      border-spacing: 0;
+      border-collapse: collapse;
+    }
+    .aligned-table th,
+    .aligned-table td {
+      padding: 2px 6px 2px 0;
+      margin: 0;
+      text-align: left;
+      vertical-align: top;
+      border: none !important;
+    }
+    .left-align { text-align: left; }
+    .status-pass,
+    .status-fail {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 20px;
+      color: #fff;
+      font-weight: bold;
+      font-size: 0.9em;
+    }
+    .status-pass { background-color: #4caf50; }
+    .status-fail { background-color: #f44336; }
+  </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <div class="header">
+      <img
+        class="header-logo"
+        src="{{HEADER_IMAGE}}"
+        alt="Astra OtoShop"
+        width="140"
+        height="52"
+      />
+      <h1>{{REPORT_TITLE}}</h1>
+    </div>
+
+    <!-- Info block -->
+    <table class="aligned-table">
+      <tbody>
+        <tr>
+          <th scope="row">Start Date</th>
+          <td>: {{START_DATE}}</td>
+        </tr>
+        <tr>
+          <th scope="row">End Date</th>
+          <td>: {{END_DATE}}</td>
+        </tr>
+        <tr>
+          <th scope="row">Duration</th>
+          <td>: {{TOTAL_DURATION}}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Result table -->
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Test Case</th>
+          <th scope="col">Process</th>
+          <th scope="col">Execution Time (s)</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{TABLE_ROWS}}
+      </tbody>
+    </table>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+# Salin file ini menjadi config/config.local.properties (sudah gitignored)
+app.username=1000029185
+app.password=Komponen1!
+app.pin=123456
+
+# Named instance SQL Server tidak perlu port; gunakan double backslash (\\) di file .properties
+db.server=CBTSVR-B2BDVDB\\B2BDEV
+db.database=AOPPORTAL
+db.user=portalb2bstg
+db.password=P@ssw0rd
+
+order.top.code=C003
+payment.channel.noFee=Permata
+payment.channel.withFee=OVO
+
+# Opsional: aktifkan pembuatan HTML/email report
+report.output.enabled=false
+report.email.enabled=false
